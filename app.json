@@ -3,17 +3,24 @@
     "name": "DanceMirror",
     "slug": "DanceMirror",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "landscape",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1a1a2e"
     },
+    "scheme": "dancemirror",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dancemirror.app",
+      "requireFullScreen": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "ダンス動画を選択するために写真ライブラリへのアクセスが必要です",
+        "NSCameraUsageDescription": "ダンス動画を撮影するためにカメラへのアクセスが必要です"
+      }
     },
     "android": {
       "adaptiveIcon": {
