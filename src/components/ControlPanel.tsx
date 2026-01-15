@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface ControlPanelProps {
   isPlaying: boolean;
@@ -22,15 +23,17 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   onOffsetChange,
   onSettings,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <View style={styles.container}>
       <View style={styles.row}>
         <TouchableOpacity style={styles.playButton} onPress={onPlayPause}>
-          <Text style={styles.playButtonText}>{isPlaying ? '⏸ 停止' : '▶ 再生'}</Text>
+          <Text style={styles.playButtonText}>{isPlaying ? `⏸ ${t('pause')}` : `▶ ${t('play')}`}</Text>
         </TouchableOpacity>
 
         <View style={styles.speedContainer}>
-          <Text style={styles.label}>速度</Text>
+          <Text style={styles.label}>{t('speed')}</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View style={styles.speedButtons}>
               {SPEED_OPTIONS.map((speed) => (
@@ -57,7 +60,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         </View>
 
         <View style={styles.offsetContainer}>
-          <Text style={styles.label}>オフセット</Text>
+          <Text style={styles.label}>{t('offset')}</Text>
           <View style={styles.offsetControls}>
             <TouchableOpacity
               style={styles.offsetButton}

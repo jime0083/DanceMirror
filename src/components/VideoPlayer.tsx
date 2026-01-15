@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useImperativeHandle, forwardRef } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { Video, ResizeMode, AVPlaybackStatus } from 'expo-av';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface VideoPlayerProps {
   uri: string | null;
@@ -20,6 +21,7 @@ export interface VideoPlayerRef {
 export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
   ({ uri, isPlaying, playbackSpeed, position, onPositionChange, onDurationChange, onSelectVideo, label }, ref) => {
     const videoRef = useRef<Video>(null);
+    const { t } = useLanguage();
 
     useImperativeHandle(ref, () => ({
       seekTo: async (pos: number) => {
@@ -60,7 +62,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
       return (
         <TouchableOpacity style={styles.placeholder} onPress={onSelectVideo}>
           <Text style={styles.placeholderText}>{label}</Text>
-          <Text style={styles.placeholderSubtext}>タップして動画を選択</Text>
+          <Text style={styles.placeholderSubtext}>{t('tapToSelect')}</Text>
         </TouchableOpacity>
       );
     }
@@ -77,7 +79,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
           shouldPlay={isPlaying}
         />
         <TouchableOpacity style={styles.changeButton} onPress={onSelectVideo}>
-          <Text style={styles.changeButtonText}>変更</Text>
+          <Text style={styles.changeButtonText}>{t('change')}</Text>
         </TouchableOpacity>
       </View>
     );

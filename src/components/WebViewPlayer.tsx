@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { WebView } from 'react-native-webview';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface WebViewPlayerProps {
   url: string | null;
@@ -9,11 +10,13 @@ interface WebViewPlayerProps {
 }
 
 export const WebViewPlayer: React.FC<WebViewPlayerProps> = ({ url, onSelectVideo, label }) => {
+  const { t } = useLanguage();
+
   if (!url) {
     return (
       <TouchableOpacity style={styles.placeholder} onPress={onSelectVideo}>
         <Text style={styles.placeholderText}>{label}</Text>
-        <Text style={styles.placeholderSubtext}>タップして動画を選択</Text>
+        <Text style={styles.placeholderSubtext}>{t('tapToSelect')}</Text>
       </TouchableOpacity>
     );
   }
@@ -30,7 +33,7 @@ export const WebViewPlayer: React.FC<WebViewPlayerProps> = ({ url, onSelectVideo
         javaScriptEnabled
       />
       <TouchableOpacity style={styles.changeButton} onPress={onSelectVideo}>
-        <Text style={styles.changeButtonText}>変更</Text>
+        <Text style={styles.changeButtonText}>{t('change')}</Text>
       </TouchableOpacity>
     </View>
   );

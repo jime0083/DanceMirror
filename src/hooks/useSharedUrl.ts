@@ -2,6 +2,7 @@ import { useEffect, useCallback } from 'react';
 import * as Linking from 'expo-linking';
 import * as Clipboard from 'expo-clipboard';
 import { Alert, AppState, AppStateStatus } from 'react-native';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface UseSharedUrlProps {
   onUrlReceived: (url: string) => void;
@@ -20,6 +21,8 @@ const isVideoUrl = (text: string): boolean => {
 };
 
 export const useSharedUrl = ({ onUrlReceived }: UseSharedUrlProps) => {
+  const { t } = useLanguage();
+
   const handleUrl = useCallback((url: string) => {
     const parsed = Linking.parse(url);
 
@@ -27,16 +30,16 @@ export const useSharedUrl = ({ onUrlReceived }: UseSharedUrlProps) => {
       const sharedUrl = decodeURIComponent(parsed.queryParams.url as string);
       if (isVideoUrl(sharedUrl)) {
         Alert.alert(
-          '見本動画を設定',
-          '共有された動画を見本動画として使用しますか？',
+          t('setAsReference'),
+          t('useSharedVideo'),
           [
-            { text: 'キャンセル', style: 'cancel' },
-            { text: '使用する', onPress: () => onUrlReceived(sharedUrl) },
+            { text: t('cancel'), style: 'cancel' },
+            { text: t('use'), onPress: () => onUrlReceived(sharedUrl) },
           ]
         );
       }
     }
-  }, [onUrlReceived]);
+  }, [onUrlReceived, t]);
 
   const checkClipboard = useCallback(async () => {
     try {
@@ -46,12 +49,12 @@ export const useSharedUrl = ({ onUrlReceived }: UseSharedUrlProps) => {
       const text = await Clipboard.getStringAsync();
       if (text && isVideoUrl(text)) {
         Alert.alert(
-          '動画URLを検出',
-          'クリップボードに動画URLがあります。\n見本動画として使用しますか？',
+          t('urlDetected'),
+          t('clipboardUrlMessage'),
           [
-            { text: '使用しない', style: 'cancel' },
+            { text: t('dontUse'), style: 'cancel' },
             {
-              text: '使用する',
+              text: t('use'),
               onPress: async () => {
                 onUrlReceived(text);
                 await Clipboard.setStringAsync('');
@@ -63,7 +66,7 @@ export const useSharedUrl = ({ onUrlReceived }: UseSharedUrlProps) => {
     } catch (error) {
       // Clipboard access denied or error
     }
-  }, [onUrlReceived]);
+  }, [onUrlReceived, t]);
 
   useEffect(() => {
     const getInitialUrl = async () => {

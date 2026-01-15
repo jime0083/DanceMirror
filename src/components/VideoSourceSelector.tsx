@@ -9,6 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface VideoSourceSelectorProps {
   visible: boolean;
@@ -29,12 +30,13 @@ export const VideoSourceSelector: React.FC<VideoSourceSelectorProps> = ({
 }) => {
   const [urlInput, setUrlInput] = useState('');
   const [showUrlInput, setShowUrlInput] = useState(false);
+  const { t } = useLanguage();
 
   const handlePickVideo = async () => {
     const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
 
     if (!permissionResult.granted) {
-      Alert.alert('権限エラー', '動画を選択するには写真ライブラリへのアクセス許可が必要です。');
+      Alert.alert(t('permissionError'), t('permissionMessage'));
       return;
     }
 
@@ -75,8 +77,8 @@ export const VideoSourceSelector: React.FC<VideoSourceSelectorProps> = ({
             <View style={styles.options}>
               <TouchableOpacity style={styles.optionButton} onPress={handlePickVideo}>
                 <Text style={styles.optionIcon}>📁</Text>
-                <Text style={styles.optionText}>ライブラリから選択</Text>
-                <Text style={styles.optionSubtext}>デバイス内の動画をアップロード</Text>
+                <Text style={styles.optionText}>{t('selectFromLibrary')}</Text>
+                <Text style={styles.optionSubtext}>{t('uploadFromDevice')}</Text>
               </TouchableOpacity>
 
               {showUrlOption && (
@@ -85,8 +87,8 @@ export const VideoSourceSelector: React.FC<VideoSourceSelectorProps> = ({
                   onPress={() => setShowUrlInput(true)}
                 >
                   <Text style={styles.optionIcon}>🔗</Text>
-                  <Text style={styles.optionText}>URLを入力</Text>
-                  <Text style={styles.optionSubtext}>TikTok / Instagram / YouTube</Text>
+                  <Text style={styles.optionText}>{t('enterUrl')}</Text>
+                  <Text style={styles.optionSubtext}>{t('tiktokInstagramYoutube')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -94,7 +96,7 @@ export const VideoSourceSelector: React.FC<VideoSourceSelectorProps> = ({
             <View style={styles.urlInputContainer}>
               <TextInput
                 style={styles.urlInput}
-                placeholder="動画のURLを入力..."
+                placeholder={t('enterVideoUrl')}
                 placeholderTextColor="#666"
                 value={urlInput}
                 onChangeText={setUrlInput}
@@ -107,17 +109,17 @@ export const VideoSourceSelector: React.FC<VideoSourceSelectorProps> = ({
                   style={styles.urlCancelButton}
                   onPress={() => setShowUrlInput(false)}
                 >
-                  <Text style={styles.urlCancelButtonText}>戻る</Text>
+                  <Text style={styles.urlCancelButtonText}>{t('back')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.urlSubmitButton} onPress={handleUrlSubmit}>
-                  <Text style={styles.urlSubmitButtonText}>決定</Text>
+                  <Text style={styles.urlSubmitButtonText}>{t('confirm')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
           )}
 
           <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
-            <Text style={styles.closeButtonText}>キャンセル</Text>
+            <Text style={styles.closeButtonText}>{t('cancel')}</Text>
           </TouchableOpacity>
         </View>
       </TouchableOpacity>

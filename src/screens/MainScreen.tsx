@@ -10,6 +10,7 @@ import { VideoSourceSelector } from '../components/VideoSourceSelector';
 import { useVideo } from '../contexts/VideoContext';
 import { useSubscription } from '../contexts/SubscriptionContext';
 import { useSharedUrl } from '../hooks/useSharedUrl';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface MainScreenProps {
   onOpenSettings: () => void;
@@ -36,6 +37,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
   } = useVideo();
 
   const { isSubscribed } = useSubscription();
+  const { t } = useLanguage();
 
   const [leftSelectorVisible, setLeftSelectorVisible] = useState(false);
   const [rightSelectorVisible, setRightSelectorVisible] = useState(false);
@@ -78,8 +80,8 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
       if (Math.floor(totalPlayTime / tenMinutes) > Math.floor(lastAdTimeRef.current / tenMinutes)) {
         lastAdTimeRef.current = totalPlayTime;
         setIsPlaying(false);
-        Alert.alert('広告', '10分経過しました。\n（実際のアプリでは動画広告が表示されます）', [
-          { text: 'OK', onPress: () => setIsPlaying(true) },
+        Alert.alert(t('ad'), t('adMessage'), [
+          { text: t('ok'), onPress: () => setIsPlaying(true) },
         ]);
       }
     }
@@ -130,7 +132,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
           <WebViewPlayer
             url={leftVideo.uri}
             onSelectVideo={() => setLeftSelectorVisible(true)}
-            label="見本動画"
+            label={t('referenceVideo')}
           />
         ) : (
           <VideoPlayer
@@ -141,7 +143,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
             onPositionChange={setLeftPosition}
             onDurationChange={setLeftDuration}
             onSelectVideo={() => setLeftSelectorVisible(true)}
-            label="見本動画"
+            label={t('referenceVideo')}
           />
         )}
 
@@ -155,7 +157,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
           onPositionChange={setRightPosition}
           onDurationChange={setRightDuration}
           onSelectVideo={() => setRightSelectorVisible(true)}
-          label="自分の動画"
+          label={t('myVideo')}
         />
       </View>
 
@@ -182,7 +184,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
         onSelectUpload={handleLeftUpload}
         onSelectUrl={handleLeftUrl}
         showUrlOption={true}
-        title="見本動画を選択"
+        title={t('selectReferenceVideo')}
       />
 
       <VideoSourceSelector
@@ -191,7 +193,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({ onOpenSettings }) => {
         onSelectUpload={handleRightUpload}
         onSelectUrl={() => {}}
         showUrlOption={false}
-        title="自分の動画を選択"
+        title={t('selectMyVideo')}
       />
     </View>
   );
